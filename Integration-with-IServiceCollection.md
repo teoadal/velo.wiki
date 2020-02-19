@@ -32,10 +32,21 @@ var serviceCollection = new ServiceCollection()
 All service descriptors can be cloned to DependencyProvider.
 
 ```cs
-DependencyProvider dependencyProvider = new ServiceProvider()
+DependencyProvider dependencyProvider = new ServiceCollection()
       .AddEmitter()
       .AddJsonConverter()
       ...
       .BuildDependencyProvider();
 ```
 
+You can add DependencyProvider as service to IServiceCollection for use full functionality from your IServiceProvider.
+
+```cs
+IServiceProvider serviceProvider = new ServiceCollection()
+      .AddDependencyProvider(dependencies => dependencies
+            .AddEmitter())
+      .BuildServiceProvider();
+
+var dependencyProvider = serviceProvider.GetRequiredService<DependencyProvider>();
+var yourClass = dependencyProvider.Activate<YourClass>();
+```
