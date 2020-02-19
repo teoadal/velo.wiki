@@ -1,5 +1,3 @@
-# Integration with IServiceCollection
-
 ## Install package from nuget
 
 For integration with Microsoft.Extensions.DependencyInjection.IServiceCollection, install Velo.Extensions.DependencyInjection [from nuget](https://www.nuget.org/packages/Velo.Extensions.DependencyInjection):
