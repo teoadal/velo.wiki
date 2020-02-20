@@ -29,7 +29,7 @@ var emitter = _dependencyProvider.GetRequiredService<Emitter>();
 Boo result = await emitter.Ask<Query>(new Query(booId));
 ```
 
-Or you can ask query without memory allocation (prefer use a struct):
+Or you can ask query without memory allocation for boxing (if you use a struct):
 
 ```cs
 var emitter = _dependencyProvider.GetRequiredService<Emitter>();
