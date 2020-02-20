@@ -1,6 +1,6 @@
 ## Query
 
-Query - is class or _struct_, that [implemented IQuery](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Queries/IQuery.cs) generic interface. TResult - type of query result.
+**Query** is class or _struct_, that [implemented IQuery](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Queries/IQuery.cs) generic interface. TResult - type of query result.
 
 ### Add query pipeline
 
@@ -38,7 +38,7 @@ Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 
 ## Notification
 
-Notification class or _struct_ is implementation of interface [INotification](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Notifications/INotification.cs).
+**Notification** is class or _struct_ is implementation of interface [INotification](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Notifications/INotification.cs).
 
 ### Add notification processor
 
