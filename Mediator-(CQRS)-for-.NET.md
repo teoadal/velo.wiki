@@ -1,4 +1,6 @@
-## Add query pipeline
+## Query
+
+### Add query pipeline
 
 ```cs
 var dependencyProvider = new DependencyCollection()
@@ -9,7 +11,7 @@ var dependencyProvider = new DependencyCollection()
       .AddScoped(typeof(IQueryBehaviour<>), typeof(MeasureBehaviour<>))
 ```
 
-## Add action query processor with context
+### Add action query processor with context
 
 ```cs
 var dependencyProvider = new DependencyCollection()
