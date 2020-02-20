@@ -38,6 +38,8 @@ Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 
 ## Notification
 
+Notification class or _struct_ is implementation of interface [INotification](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Notifications/INotification.cs).
+
 ### Add notification processor
 
 ```cs
