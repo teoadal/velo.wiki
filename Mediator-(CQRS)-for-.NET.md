@@ -1,6 +1,6 @@
 ## Query
 
-Query - is class or _struct_, that [implemented IQuery<TResult> arr](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Queries/IQuery.cs) interface. TResult - type of query result.
+Query - is class or _struct_, that [implemented](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Queries/IQuery.cs) **IQuery<TResult>** interface. TResult - type of query result.
 
 ### Add query pipeline
 
