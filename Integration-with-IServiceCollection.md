@@ -40,7 +40,7 @@ DependencyProvider dependencyProvider = new ServiceCollection()
       .BuildDependencyProvider();
 ```
 
-You can add DependencyProvider as service to IServiceCollection.
+You can build DependencyProvider as service to IServiceCollection.
 
 ```cs
 IServiceProvider serviceProvider = new ServiceCollection()
