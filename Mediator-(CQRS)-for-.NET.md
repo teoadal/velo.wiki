@@ -1,5 +1,7 @@
 ## Query
 
+Query - is class or _struct_, that implemented IQuery<TResult> interface. TResult - type of query result.
+
 ### Add query pipeline
 
 ```cs
