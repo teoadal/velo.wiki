@@ -16,8 +16,22 @@ var dependencyProvider = new DependencyCollection()
 ```cs
 var dependencyProvider = new DependencyCollection()
       .AddEmitter()
-      .AddQueryProcessor<Query, IBooRepository, Boo>((query, repository) => repository.Get(query.Payload))
+      .AddQueryProcessor<Query, IBooRepository, Boo>((query, repository) => repository.Get(query.Id))
       .AddQueryProcessor<Query, Boo>(query => closure.Get(query.Payload))
+```
+
+### Ask a query
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+Boo result = await emitter.Ask<Query>(new Query(booId));
+```
+
+Or you can ask query without memory allocation (prefer use a struct):
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 ```
 
 ## Notification
