@@ -1,6 +1,6 @@
 ## Create and use
 
-``cs
+```cs
 var buffer = new LocalList<Boo>();
 buffer.Add(boo1);
 buffer.Add(boo2);
@@ -11,8 +11,7 @@ foreach (var boo in buffer) {
 }
 
 buffer.Where(boo => boo.Id > 5);
-``
-
+```
 
 ## Benchmarks
 
