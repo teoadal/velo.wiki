@@ -40,7 +40,7 @@ DependencyProvider dependencyProvider = new ServiceCollection()
       .BuildDependencyProvider();
 ```
 
-You can add DependencyProvider as service to IServiceCollection for use full functionality inside your IServiceProvider.
+You can add DependencyProvider as service to IServiceCollection.
 
 ```cs
 IServiceProvider serviceProvider = new ServiceCollection()
@@ -51,3 +51,5 @@ IServiceProvider serviceProvider = new ServiceCollection()
 var dependencyProvider = serviceProvider.GetRequiredService<DependencyProvider>();
 var yourClass = dependencyProvider.Activate<YourClass>();
 ```
+
+Now, you can use full functionality of [DependencyProvider](https://github.com/teoadal/veloimplementations/blob/master/src/Velo/DependencyInjection/DependencyProvider.cs) inside your IServiceProvider.
