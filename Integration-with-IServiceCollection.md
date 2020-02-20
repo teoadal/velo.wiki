@@ -15,7 +15,8 @@ var serviceCollection = new ServiceCollection()
       .AddEmitter()
       .AddQueryBehaviour<QueryBehaviour>(ServiceLifetime.Scoped)
       .AddQueryProcessor<QueryProcessor>() // also added pre/post processor
-      .AddCommandBehaviour<CommandBehaviour>() // default lifetime - singleton
+      .AddCommandBehaviour<CommandBehaviour<Command>>() // default lifetime - singleton
+      .AddScoped(typeof(ICommandBehaviour<>), typeof(CommandBehaviour<>)) // or configure
       .AddCommandProcessor<CommandProcessor>() // also added pre/post-processor
       .AddNotificationProcessor<NotificationProcessor>()
 ```
