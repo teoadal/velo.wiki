@@ -48,6 +48,21 @@ var dependencyProvider = new DependencyCollection()
      .AddNotificationProcessor<NotificationProcessor>()
 ```
 
+### Publish notification
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+await emitter.Publish(new Notification());
+```
+
+If you don't known a notification type, use method Send:
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+INotification notification = notificationBuilder.Create(someModel);
+await emitter.Send(notification);
+```
+
 ## Command
 
 Command is class or _struct_, that implemented [ICommand](https://github.com/teoadal/veloimplementations/blob/develop/src/Velo/CQRS/Commands/ICommand.cs) interface.
@@ -69,4 +84,19 @@ var dependencyProvider = new DependencyCollection()
      .AddEmitter()
      .AddCommandProcessor<Command, IBooRepository>((cmd, repository) => repository.AddElement(new Boo(cmd.Id)))
      .AddCommandProcessor<Command>(cmd => closure.AddElement(new Boo(cmd.Id)))
+```
+
+### Execute command
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+await emitter.Execute(new Command());
+```
+
+If you don't known a command type, use method Send:
+
+```cs
+var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+ICommand command = commandBuilder.Create(someModel);
+await emitter.Send(command);
 ```
