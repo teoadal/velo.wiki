@@ -3,7 +3,7 @@
 ```cs
 var dependencyProvider = new DependencyCollection()
      .AddLogger()        // log service
-     .AddSettings()      // settings from files and command line
+     .AddSettings()      // configuration from files and command line
      .AddMapper()        // simple mapper from map property to property
      .AddEmitter()       // mediator or CQRS-pattern implementation
      .AddJsonConverter() // simple json de/serializer
