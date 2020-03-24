@@ -7,4 +7,5 @@ var dependencyProvider = new DependencyCollection()
      .AddMapper()        // simple mapper from map property to property
      .AddEmitter()       // mediator or CQRS-pattern implementation
      .AddJsonConverter() // simple json de/serializer
+     .BuildProvider()    // dependency injection
 ```
