@@ -1,5 +1,3 @@
-# Dependency injection
-
 ## Create dependency collection
 
 ```cs
