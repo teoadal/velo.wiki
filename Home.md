@@ -1,4 +1,4 @@
-## Use many services from one library
+## Register many services from one library
 
 ```cs
 var dependencyProvider = new DependencyCollection()
