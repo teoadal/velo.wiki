@@ -4,7 +4,7 @@
 var dependencies = new DependencyCollection();
 ```
 
-## Add dependency with lifetimes
+## Add dependency with many lifetimes
 
 ```cs
 var dependencies = new DependencyCollection()
