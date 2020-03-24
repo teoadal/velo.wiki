@@ -63,7 +63,7 @@ INotification notification = notificationBuilder.Create(someModel);
 await emitter.Send(notification);
 ```
 
-Use [ParallelAttribute](https://github.com/teoadal/velo/blob/master/src/Velo/Threading/ParallelAttribute.cs) to use parallel notification processing.
+Use [ParallelAttribute](https://github.com/teoadal/velo/blob/master/src/Velo/Threading/ParallelAttribute.cs) with your [notification class](https://github.com/teoadal/velo/blob/master/src/Velo.TestsModels/Emitting/Parallel/ParallelNotification.cs) for use parallel notification processing.
 
 ## Command
 
