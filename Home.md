@@ -20,6 +20,8 @@ var dependencies = new DependencyCollection()
      .AddScoped<BooService>();
 ```
 
+Read more about [dependency injection here](https://github.com/teoadal/velo/wiki/Dependency-injection).
+
 ### Structure logging
 
 ```cs
@@ -27,11 +29,15 @@ var logger = _dependencyProvider.GetService<ILogger<MyClass>>(); // logger for s
 logger.Warning("My warning message with {arg1}, {arg2} and structure logging", arg1, arg2);
 ```
 
+Read more about [logging here](https://github.com/teoadal/velo/wiki/Logger).
+
 ### Resolve settings as object
 
 ```cs
 var mySettings = _dependencyProvider.GetService<MySettings>(); // from file on other source
 ```
+
+Read more about [settings here](https://github.com/teoadal/velo/wiki/Configuration).
 
 ### Simple mapping
 
@@ -48,6 +54,8 @@ var answer = await emitter.Ask<Foo>(query);  // ask question and receive answer
 await emitter.Execute(command);              // execute command 
 await emitter.Publish(notification);         // publish notification
 ```
+
+Read more about [CQRS here](https://github.com/teoadal/velo/wiki/Mediator-(CQRS)).
 
 ### Json serializer and deserializer
 
