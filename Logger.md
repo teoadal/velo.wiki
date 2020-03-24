@@ -1,7 +1,5 @@
 # Logger
 
-## Install logger
-
 ```cs
 var dependencies = new DependencyCollection()
      .AddLogger()                                // add logger service
@@ -14,4 +12,10 @@ var dependencies = new DependencyCollection()
 
 ```cs
 var logger = _dependencyProvider.GetService<ILogger<BooRepository>>();
+```
+
+## Write logs
+
+```cs
+_logger.Debug("My log message with {arg1}, {arg2} and more", arg1, arg2);
 ```
