@@ -1,5 +1,3 @@
-# Configuration (appsettings)
-
 ## Install settings
 
 ```cs
