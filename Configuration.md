@@ -1,6 +1,6 @@
 # Configuration (appsettings)
 
-## Install configuration
+## Install settings
 
 ```cs
 var dependencies = new DependencyCollection()
