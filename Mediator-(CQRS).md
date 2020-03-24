@@ -63,6 +63,8 @@ INotification notification = notificationBuilder.Create(someModel);
 await emitter.Send(notification);
 ```
 
+Use [ParallelAttribute](https://github.com/teoadal/velo/blob/master/src/Velo/Threading/ParallelAttribute.cs) to use parallel notification processing.
+
 ## Command
 
 Command is class or _struct_, that implemented [ICommand](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Commands/ICommand.cs) interface.
