@@ -34,7 +34,7 @@ var serviceCollection = new ServiceCollection()
 var serviceCollection = new ServiceCollection()
       .AddLogging()
       .AddDefaultConsoleLogWriter(LogLevel.Warning)  // write warning logs to console output
-      .AddDefaultLogEnrichers()                      // log level, timestamp, sender ;
+      .AddDefaultLogEnrichers()                      // log level, timestamp, sender
 
 ```
 
