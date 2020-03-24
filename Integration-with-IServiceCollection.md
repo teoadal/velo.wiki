@@ -21,11 +21,28 @@ var serviceCollection = new ServiceCollection()
       .AddNotificationProcessor<NotificationProcessor>()
 ```
 
-## Add JsonConverter
+## Add json converter
 
 ```cs
 var serviceCollection = new ServiceCollection()
       .AddJsonConverter();
+```
+
+## Add logger
+
+```cs
+var serviceCollection = new ServiceCollection()
+      .AddLogging()
+      .AddDefaultConsoleLogWriter(LogLevel.Warning)  // write warning logs to console output
+      .AddDefaultLogEnrichers()                      // log level, timestamp, sender ;
+
+```
+
+## Add simple mapper
+
+```cs
+var serviceCollection = new ServiceCollection()
+      .AddMapper();
 ```
 
 ## Build DependencyProvider from IServiceCollection
