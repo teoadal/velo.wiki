@@ -11,7 +11,7 @@ var dependencies = new DependencyCollection()
 ## Resolve logger
 
 ```cs
-var logger = _dependencyProvider.GetService<ILogger<BooRepository>>();
+var logger = _dependencyProvider.Get<ILogger<BooRepository>>();
 ```
 
 ## Write logs
