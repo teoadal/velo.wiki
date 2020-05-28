@@ -11,7 +11,7 @@ var dependencies = new DependencyCollection()
 ## Get settings
 
 ```cs
-var settingsProvider = _dependencyProvider.GetRequiredService<ISettings>(); 
+var settingsProvider = _dependencyProvider.GetRequired<ISettingsProvider>(); 
 
 var connectionString = settingsProvider.Get("Database.ConnectionString");
 var mySettings = settingsProvider.Get<MySettings>("MySettings");
@@ -32,5 +32,5 @@ public class MySettings {
 Resolve settings from DI-container:
 
 ```cs
-var mySettings = _dependencyProvider.GetService<MySettings>();
+var mySettings = _dependencyProvider.Get<MySettings>();
 ```
