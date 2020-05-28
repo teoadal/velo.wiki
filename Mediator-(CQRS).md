@@ -13,26 +13,25 @@ var dependencyProvider = new DependencyCollection()
       .AddScoped(typeof(IQueryBehaviour<>), typeof(MeasureBehaviour<>))
 ```
 
-### Add action query processor with context
+### Add action query processor
 
 ```cs
 var dependencyProvider = new DependencyCollection()
       .AddEmitter()
-      .AddQueryProcessor<Query, IBooRepository, Boo>((query, repository) => repository.Get(query.Id))
       .AddQueryProcessor<Query, Boo>(query => closure.Get(query.Payload))
 ```
 
 ### Ask a query
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 Boo result = await emitter.Ask<Query>(new Query(booId));
 ```
 
 Or you can ask query without memory allocation for boxing (if you use a struct):
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 ```
 
@@ -51,14 +50,14 @@ var dependencyProvider = new DependencyCollection()
 ### Publish notification
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 await emitter.Publish(new Notification());
 ```
 
 If you don't known a notification type, use method Send:
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 INotification notification = notificationBuilder.Create(someModel);
 await emitter.Send(notification);
 ```
@@ -79,26 +78,25 @@ var dependencyProvider = new DependencyCollection()
      .AddCommandProcessor<Processor>()
      .AddCommandProcessor<PostProcessor>()
 ```
-### Add action command processor with context
+### Add action command processor
 
 ```cs
 var dependencyProvider = new DependencyCollection()
      .AddEmitter()
-     .AddCommandProcessor<Command, IBooRepository>((cmd, repository) => repository.AddElement(new Boo(cmd.Id)))
      .AddCommandProcessor<Command>(cmd => closure.AddElement(new Boo(cmd.Id)))
 ```
 
 ### Execute command
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 await emitter.Execute(new Command());
 ```
 
 If you don't known a command type, use method Send:
 
 ```cs
-var emitter = _dependencyProvider.GetRequiredService<Emitter>();
+var emitter = _dependencyProvider.GetRequired<IEmitter>();
 ICommand command = commandBuilder.Create(someModel);
 await emitter.Send(command);
 ```
