@@ -25,8 +25,8 @@ var dependencyProvider = new DependencyCollection()
 ## Resolve dependency
 
 ```cs
-var repository = _dependencyProvider.Get<IRepository>();     // can be null
-var something = _dependencyProvier.GetRequired<ISomething>() // can't be null
+var repository = dependencyProvider.Get<IRepository>();     // can be null
+var something = dependencyProvier.GetRequired<ISomething>() // can't be null
 ```
 
 ## Configure dependency
