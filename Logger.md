@@ -1,17 +1,18 @@
 # Logger
 
 ```cs
-var dependencies = new DependencyCollection()
+var dependencyProvider = new DependencyCollection()
      .AddLogger()                                // add logger service
      .AddDefaultConsoleLogWriter(LogLevel.Debug) // write logs to console output
      .AddDefaultFileLogWriter("mylogs.log")      // write logs to file
      .AddDefaultLogEnrichers()                   // log level, sender, timestamp
+     .BuildProvider();
 ```
 
 ## Resolve logger
 
 ```cs
-var logger = _dependencyProvider.Get<ILogger<BooRepository>>();
+var logger = dependencyProvider.Get<ILogger<BooRepository>>();
 ```
 
 ## Write logs
