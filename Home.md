@@ -34,7 +34,7 @@ Read more about [logging here](https://github.com/teoadal/velo/wiki/Logger).
 ### Resolve settings as object
 
 ```cs
-var mySettings = _dependencyProvider.Get<MySettings>(); // from file on other source
+var mySettings = dependencyProvider.Get<MySettings>(); // from file on other source
 ```
 
 Read more about [settings here](https://github.com/teoadal/velo/wiki/Configuration).
@@ -42,14 +42,14 @@ Read more about [settings here](https://github.com/teoadal/velo/wiki/Configurati
 ### Simple mapping
 
 ```cs
-var mapper = _dependencyProvider.Get<IMapper<Boo>>(); // singleton in runtime
+var mapper = dependencyProvider.Get<IMapper<Boo>>(); // singleton in runtime
 var boo = mapper.Map(foo);
 ```
 
 ### Mediator (or CQRS)
 
 ```cs
-var mediator = _dependencyProvider.Get<IEmitter>();
+var mediator = dependencyProvider.Get<IEmitter>();
 var answer = await mediator.Ask<Foo>(query);  // ask question and receive answer
 await mediator.Execute(command);              // execute command 
 await mediator.Publish(notification);         // publish notification
@@ -60,7 +60,7 @@ Read more about [CQRS here](https://github.com/teoadal/velo/wiki/Mediator-(CQRS)
 ### Json serializer and deserializer
 
 ```cs
-var jsonConverter = _dependencyProvider.Get<JConverter>();
+var jsonConverter = dependencyProvider.Get<JConverter>();
 var deserialized = jsonConverter.Deserialize<Foo>("{ ... }");     // deserialization
 var serialized = jsonConverter.Serialize(deserialized);           // serialization
 ```
