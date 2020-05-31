@@ -6,32 +6,34 @@ Query is class or _struct_, that [implemented IQuery](https://github.com/teoadal
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-      .AddEmitter()
-      .AddQueryPreProcessor<PreProcessor>()
-      .AddQueryProcessor<Processor>()
-      .AddQueryPostProcessor<PostProcessor>(DependencyLifetime.Scoped)
-      .AddScoped(typeof(IQueryBehaviour<>), typeof(MeasureBehaviour<>))
+    .AddEmitter()
+    .AddQueryPreProcessor<PreProcessor>()
+    .AddQueryProcessor<Processor>()
+    .AddQueryPostProcessor<PostProcessor>(DependencyLifetime.Scoped)
+    .AddScoped(typeof(IQueryBehaviour<>), typeof(MeasureBehaviour<>))
+    .BuildProvider();
 ```
 
 ### Add action query processor
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-      .AddEmitter()
-      .AddQueryProcessor<Query, Boo>(query => closure.Get(query.Payload))
+    .AddEmitter()
+    .AddQueryProcessor<Query, Boo>(query => closure.Get(query.Payload))
+    .BuildProvider();
 ```
 
 ### Ask a query
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 Boo result = await emitter.Ask<Query>(new Query(booId));
 ```
 
 Or you can ask query without memory allocation for boxing (if you use a struct):
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 ```
 
@@ -43,21 +45,22 @@ Notification is class or _struct_, that implemented [INotification](https://gith
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-     .AddEmitter()
-     .AddNotificationProcessor<NotificationProcessor>()
+    .AddEmitter()
+    .AddNotificationProcessor<NotificationProcessor>()
+    .BuildProvider();
 ```
 
 ### Publish notification
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 await emitter.Publish(new Notification());
 ```
 
 If you don't known a notification type, use method Send:
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 INotification notification = notificationBuilder.Create(someModel);
 await emitter.Send(notification);
 ```
@@ -72,31 +75,33 @@ Command is class or _struct_, that implemented [ICommand](https://github.com/teo
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-     .AddEmitter()
-     .AddCommandBehaviour<Behaviour>()
-     .AddCommandProcessor<PreProcessor>()
-     .AddCommandProcessor<Processor>()
-     .AddCommandProcessor<PostProcessor>()
+    .AddEmitter()
+    .AddCommandBehaviour<Behaviour>()
+    .AddCommandProcessor<PreProcessor>()
+    .AddCommandProcessor<Processor>()
+    .AddCommandProcessor<PostProcessor>()
+    .BuildProvider();
 ```
 ### Add action command processor
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-     .AddEmitter()
-     .AddCommandProcessor<Command>(cmd => closure.AddElement(new Boo(cmd.Id)))
+    .AddEmitter()
+    .AddCommandProcessor<Command>(cmd => closure.AddElement(new Boo(cmd.Id)))
+    .BuildProvider();
 ```
 
 ### Execute command
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 await emitter.Execute(new Command());
 ```
 
 If you don't known a command type, use method Send:
 
 ```cs
-var emitter = _dependencyProvider.GetRequired<IEmitter>();
+var emitter = dependencyProvider.GetRequired<IEmitter>();
 ICommand command = commandBuilder.Create(someModel);
 await emitter.Send(command);
 ```
