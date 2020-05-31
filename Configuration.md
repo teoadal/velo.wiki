@@ -1,17 +1,18 @@
 ## Install settings
 
 ```cs
-var dependencies = new DependencyCollection()
+var dependencyProvider = new DependencyCollection()
      .AddSettings()                       // add configuration service
      .AddJsonSettings("appsettings.json") // settings from file
      .AddJsonSettings(provider => $"appsettings.{Environment}.json", required: false)
-     .AddCommandLineSettings(args)        // settings from command line 
+     .AddCommandLineSettings(args)        // settings from command line
+     .BuildProvider();
 ```
 
 ## Get settings
 
 ```cs
-var settingsProvider = _dependencyProvider.GetRequired<ISettingsProvider>(); 
+var settingsProvider = dependencyProvider.GetRequired<ISettingsProvider>(); 
 
 var connectionString = settingsProvider.Get("Database.ConnectionString");
 var mySettings = settingsProvider.Get<MySettings>("MySettings");
@@ -32,5 +33,5 @@ public class MySettings {
 Resolve settings from DI-container:
 
 ```cs
-var mySettings = _dependencyProvider.Get<MySettings>();
+var mySettings = dependencyProvider.Get<MySettings>();
 ```
