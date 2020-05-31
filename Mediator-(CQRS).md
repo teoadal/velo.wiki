@@ -6,9 +6,9 @@ Query is class or _struct_, that [implemented IQuery](https://github.com/teoadal
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-    .AddEmitter()
-    .AddQueryPreProcessor<PreProcessor>()
-    .AddQueryProcessor<Processor>()
+    .AddEmitter()                           // mediator infrastructure
+    .AddQueryPreProcessor<PreProcessor>()   // one or more pre-processor(s)
+    .AddQueryProcessor<Processor>()         // one processor
     .AddQueryPostProcessor<PostProcessor>(DependencyLifetime.Scoped)
     .AddScoped(typeof(IQueryBehaviour<>), typeof(MeasureBehaviour<>))
     .BuildProvider();
