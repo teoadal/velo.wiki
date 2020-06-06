@@ -23,3 +23,18 @@ var dependencyProvider = new DependencyCollection()
          .RegisterSystems()).        // ...and register all implementations of ECS systems
    .BuildProvider();
 ```
+
+## Create actor
+
+```cs
+var entityState = dependencyProvider.GetRequired<IEntityState>();
+var actor = entityState.CreateActor();              // default Actor
+var myActor = entityState.CreateActor<MyActor>();   // MyActor inherited from Actor
+```
+
+Register your [IActorBuilder](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Factory/IActorBuilder.cs) for create Actors.
+
+```cs
+var dependencyCollection = new DependencyCollection()
+    .AddSingleton<IActorBuilder, MyActorBuilder>()
+```
