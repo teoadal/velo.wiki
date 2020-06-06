@@ -59,7 +59,7 @@ actor.AddComponent(componentFactory.Create<HealthComponent>());
 actor.RemoveComponent<BlessController>();
 ```
 
-## Filter actors
+## Filter actors by components
 
 ```cs
 var actorContext = dependencyProvider.GetRequired<IEntityState>().Actors;
@@ -86,7 +86,7 @@ public class MySystem : IBeforeUpdateSystem {
 }
 ```
 
-### Actors group
+### Actors group by actor type
 
 ```cs
 var actorContext = dependencyProvider.GetRequired<IEntityState>().Actors;
