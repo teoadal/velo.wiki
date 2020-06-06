@@ -24,6 +24,28 @@ var dependencyProvider = new DependencyCollection()
    .BuildProvider();
 ```
 
+## Load assets
+
+Load assets from json files. Asset is immutable entity (template, type).
+
+```json
+{
+    {
+        "id": "warrior",
+        "name": "Warrior",
+        "_type": "unitAsset",
+        "components": {
+            "stats": {
+                  "health": 100,
+                  "attack": 5,
+                  "defence": 10
+            }
+        }
+    }
+}
+```
+
+
 ## Create actor
 
 ```cs
