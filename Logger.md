@@ -1,4 +1,4 @@
-# Logger
+## Bootstrap
 
 ```cs
 var dependencyProvider = new DependencyCollection()
