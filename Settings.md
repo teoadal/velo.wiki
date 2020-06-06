@@ -2,7 +2,7 @@
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-     .AddSettings()                       // add configuration service
+     .AddSettings()                       // add settings infrastructure
      .AddJsonSettings("appsettings.json") // settings from file
      .AddJsonSettings(provider => $"appsettings.{Environment}.json", required: false)
      .AddCommandLineSettings(args)        // settings from command line
