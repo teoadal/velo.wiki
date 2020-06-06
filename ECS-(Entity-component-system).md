@@ -1,10 +1,15 @@
+[![NuGet](https://img.shields.io/nuget/v/velo.extensions.dependencyinjection.svg)](https://www.nuget.org/packages/velo.extensions.dependencyinjection) 
+[![NuGet](https://img.shields.io/nuget/dt/velo.extensions.dependencyinjection.svg)](https://www.nuget.org/packages/velo.extensions.dependencyinjection)
+
 [Entity-component-system](https://en.wikipedia.org/wiki/Entity_component_system) (ECS) is an architectural pattern that is mostly **used in game development**.
+
+## Install
 
 ```ini
 Install-Package Velo.ECS
 ```
 
-## Install
+## Bootstrap
 
 ```cs
 var dependencyProvider = new DependencyCollection()
