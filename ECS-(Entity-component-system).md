@@ -31,14 +31,27 @@ Load assets from json files. Asset is immutable entity (template, type).
 ```json
 [
     {
-        "id": "warrior",
-        "name": "Warrior",
-        "_type": "unitAsset",
+        "id": "warrior",      // asset id - number or string 
+        "name": "Warrior",    // display name
+        "_type": "unitAsset", // asset class name
         "components": {
             "stats": {
                   "health": 100,
                   "attack": 5,
                   "defence": 10
+            } 
+        }
+    },
+    {
+        "id": 271,
+        "name": "Student",
+        "updateTo": "warrior" // reference to other asset by number of string id
+        "_type": "unitAsset",
+        "components": {
+            "stats": {
+                  "health": 5,
+                  "attack": 2,
+                  "defence": 1
             }
         }
     }
