@@ -3,7 +3,7 @@
 
 ## Install package from nugget
 
-For integration with Microsoft [IServiceCollection](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.1), install package [from nuget](https://www.nuget.org/packages/Velo.Extensions.DependencyInjection):
+For integration with Microsoft [IServiceCollection](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.1), install package [from NuGet](https://www.nuget.org/packages/Velo.Extensions.DependencyInjection):
 
 ```ini
 Install-Package Velo.Extensions.DependencyInjection
