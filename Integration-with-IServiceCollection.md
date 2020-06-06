@@ -1,5 +1,5 @@
-[![NuGet](https://img.shields.io/nuget/v/velo.dependencyinjection.svg)](https://www.nuget.org/packages/velo.dependencyinjection) 
-[![NuGet](https://img.shields.io/nuget/dt/velo.dependencyinjection.svg)](https://www.nuget.org/packages/velo.dependencyinjection)
+[![NuGet](https://img.shields.io/nuget/v/velo.extensions.dependencyinjection.svg)](https://www.nuget.org/packages/velo.extensions.dependencyinjection) 
+[![NuGet](https://img.shields.io/nuget/dt/velo.extensions.dependencyinjection.svg)](https://www.nuget.org/packages/velo.extensions.dependencyinjection)
 
 ## Install package from nugget
 
