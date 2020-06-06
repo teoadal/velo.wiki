@@ -18,6 +18,6 @@ var dependencyProvider = new DependencyCollection()
     .AddSystem<FirstSystem>()       // your ECS system
     .Scan(scanner => scanner.       
          .AssemblyOf<SecondSystem>() // scan assembly...
-         .RegisterSystems()).        // ...and register all ECS systems implementations
+         .RegisterSystems()).        // ...and register all implementations of ECS systems
    .BuildProvider();
 ```
