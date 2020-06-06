@@ -24,11 +24,44 @@ var dependencyProvider = new DependencyCollection()
    .BuildProvider();
 ```
 
+## Create new world
+
+```cs
+var entityState = dependencyProvider.GetRequired<IEntityState>();
+var systemService = dependencyProvider.GetRequired<ISystemServices>(); 
+
+await entityState.NewAsync(systems); // clear state, run cleanup, bootstrap and init systems
+```
+
+## Create actor
+
+```cs
+var entityState = dependencyProvider.GetRequired<IEntityState>();
+
+var actor = entityState.CreateActor();              // default Actor
+var myActor = entityState.CreateActor<MyActor>();   // MyActor inherited from Actor
+```
+
+Register your [IActorBuilder](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Factory/IActorBuilder.cs) for create [Actors](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Actor.cs).
+
+```cs
+var dependencyCollection = new DependencyCollection()
+    .AddSingleton<IActorBuilder, MyActorBuilder>()
+```
+
+## Run systems
+
+```cs
+var systemService = dependencyProvider.GetRequired<ISystemService>();
+
+await systemService.Update(cancellationToken);
+```
+
 ## Load assets
 
-Load assets from json files. Asset is immutable entity (template, type).
+Load assets from json files. Asset is immutable entity (template, type). Example of assets file:
 
-```json
+```jsonc
 [
     {
         "id": "warrior",      // asset id - number or string 
@@ -58,18 +91,13 @@ Load assets from json files. Asset is immutable entity (template, type).
 ]
 ```
 
+## Load world
 
-## Create actor
+## Create new world
 
 ```cs
+var systemService = dependencyProvider.GetRequired<ISystemServices>(); // run bootstrap and init systems
 var entityState = dependencyProvider.GetRequired<IEntityState>();
-var actor = entityState.CreateActor();              // default Actor
-var myActor = entityState.CreateActor<MyActor>();   // MyActor inherited from Actor
-```
 
-Register your [IActorBuilder](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Factory/IActorBuilder.cs) for create Actors.
-
-```cs
-var dependencyCollection = new DependencyCollection()
-    .AddSingleton<IActorBuilder, MyActorBuilder>()
+await entityState.LoadAsync(systems, "saves/your_state.json");
 ```
