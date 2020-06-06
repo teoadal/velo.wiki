@@ -5,6 +5,8 @@
 
 ## Install
 
+Install Velo.ECS with the following command [from NuGet](https://www.nuget.org/packages/velo.ecs):
+
 ```ini
 Install-Package Velo.ECS
 ```
