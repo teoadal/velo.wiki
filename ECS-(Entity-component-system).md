@@ -8,9 +8,9 @@ Install-Package Velo.ECS
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-    .AddECS()                       // add ECS infrastructure
-    .AddAssets("assets.json")       // add source of immutable data from json-file to entity context
-    .AddSystem<FirstSystem>()       // add ECS system
+    .AddECS()                       // ECS infrastructure
+    .AddAssets("assets.json")       // source of immutable data from json-file to entity context
+    .AddSystem<FirstSystem>()       // your ECS system
     .Scan(scanner => scanner.       // scan assemblies and register all ECS system implementations
          .AssemblyOf<SecondSystem>
          .RegisterSystems())
