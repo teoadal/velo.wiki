@@ -16,8 +16,8 @@ var dependencyProvider = new DependencyCollection()
     .AddECS()                       // ECS infrastructure
     .AddAssets("assets.json")       // source of immutable data from json-file to entity context
     .AddSystem<FirstSystem>()       // your ECS system
-    .Scan(scanner => scanner.       // scan assemblies and register all ECS system implementations
-         .AssemblyOf<SecondSystem>
-         .RegisterSystems())
+    .Scan(scanner => scanner.       
+         .AssemblyOf<SecondSystem>() // scan assembly...
+         .RegisterSystems()).        // ...and register all ECS systems implementations
    .BuildProvider();
 ```
