@@ -1,4 +1,4 @@
-## Install settings
+## Bootstrap
 
 ```cs
 var dependencyProvider = new DependencyCollection()
