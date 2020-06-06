@@ -49,6 +49,16 @@ var dependencyCollection = new DependencyCollection()
     .AddSingleton<IActorBuilder, MyActorBuilder>()
 ```
 
+## Actor components
+
+```cs
+var componentFactory = dependencyProvider.GetRequired<IComponentFactory>();
+
+var actor = entityState.Actors.Get(123); // get actor by id
+actor.AddComponent(componentFactory.Create<HealthComponent>());
+actor.RemoveComponent<BlessController>();
+```
+
 ## Filter actors
 
 ```cs
@@ -75,6 +85,16 @@ public class MySystem : IBeforeUpdateSystem {
     }
 }
 ```
+
+### Actors group
+
+```cs
+var actorContext = dependencyProvider.GetRequired<IEntityState>().Actors;
+var actorGroup = actorContext.GetGroup<MyActor>(); // contains only MyActor instances
+
+actorGroup.Foreach(actor => actor.Health++);
+```
+
 
 ## Update state (run systems)
 
