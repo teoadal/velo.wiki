@@ -49,7 +49,34 @@ var dependencyCollection = new DependencyCollection()
     .AddSingleton<IActorBuilder, MyActorBuilder>()
 ```
 
-## Run systems
+## Filter actors
+
+```cs
+var actorContext = dependencyProvider.GetRequired<IEntityState>().Actors;
+var filter = actorContext.GetFilter<HealthComponent, MoveComponent>(); // contains Health and Move components
+var filteredSubjects = filter.Select(actor => actor.Component1.Subject);
+```
+
+Add filters with [dependency injection](https://github.com/teoadal/velo/wiki/Dependency-injection) to your instances
+
+```cs
+public class MySystem : IBeforeUpdateSystem {
+
+    private readonly IActorFilter<MoveComponent> _units;
+
+    public MySystem(IActorFilter<MoveComponent> units) {
+        _units = units;
+    }
+    
+    public Task BeforeUpdate(CancellationToken cancellationToken) {
+        foreach (var actorWrapper in _units.Where(unit => unit.Component1.Walk)) {
+              actorWrapper.Component1.Position.X += 1;
+        }
+    }
+}
+```
+
+## Update state (run systems)
 
 ```cs
 var systemService = dependencyProvider.GetRequired<ISystemService>();
@@ -91,13 +118,20 @@ Load assets from json files. Asset is immutable entity (template, type). Example
 ]
 ```
 
-## Load world
-
-## Create new world
+## Load state
 
 ```cs
 var systemService = dependencyProvider.GetRequired<ISystemServices>(); // run bootstrap and init systems
 var entityState = dependencyProvider.GetRequired<IEntityState>();
 
-await entityState.LoadAsync(systems, "saves/your_state.json");
+await entityState.LoadAsync(systems, "saves/entity_state.json");
+```
+
+## Save state
+
+```cs
+var systemService = dependencyProvider.GetRequired<ISystemServices>(); // run bootstrap and init systems
+var entityState = dependencyProvider.GetRequired<IEntityState>();
+
+entityState.Save("saves/entity_state.json"); // lock IActorContext and save actors
 ```
