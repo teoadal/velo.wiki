@@ -29,7 +29,7 @@ var dependencyProvider = new DependencyCollection()
 Load assets from json files. Asset is immutable entity (template, type).
 
 ```json
-{
+[
     {
         "id": "warrior",
         "name": "Warrior",
@@ -42,7 +42,7 @@ Load assets from json files. Asset is immutable entity (template, type).
             }
         }
     }
-}
+]
 ```
 
 
