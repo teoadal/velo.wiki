@@ -2,7 +2,7 @@
 
 ```cs
 var dependencyProvider = new DependencyCollection()
-     .AddLogger()                                // add logger service
+     .AddLogger()                                // add logger infrastructure
      .AddDefaultConsoleLogWriter(LogLevel.Debug) // write logs to console output
      .AddDefaultFileLogWriter("mylogs.log")      // write logs to file
      .AddDefaultLogEnrichers()                   // log level, sender, timestamp
