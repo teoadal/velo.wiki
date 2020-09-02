@@ -22,19 +22,19 @@ var dependencies = new DependencyCollection()
 
 Read more about [dependency injection here](https://github.com/teoadal/velo/wiki/Dependency-injection).
 
-### Structure logging
+### Structured Logging
 
 ```cs
-var logger = _dependencyProvider.GetService<ILogger<MyClass>>(); // logger for sender
+var logger = _dependencyProvider.GetService<ILogger<MyClass>>(); // logger for a sender
 logger.Warning("My warning message with {arg1}, {arg2} and structure logging", arg1, arg2);
 ```
 
 Read more about [logging here](https://github.com/teoadal/velo/wiki/Logger).
 
-### Resolve settings as object
+### Resolve some settings as an object
 
 ```cs
-var mySettings = dependencyProvider.Get<MySettings>(); // from file on other source
+var mySettings = dependencyProvider.Get<MySettings>(); // from your own file
 ```
 
 Read more about [settings here](https://github.com/teoadal/velo/wiki/Configuration).
@@ -42,7 +42,7 @@ Read more about [settings here](https://github.com/teoadal/velo/wiki/Configurati
 ### Simple mapping
 
 ```cs
-var mapper = dependencyProvider.Get<IMapper<Boo>>(); // singleton in runtime
+var mapper = dependencyProvider.Get<IMapper<Boo>>(); // as singleton in the runtime
 var boo = mapper.Map(foo);
 ```
 
