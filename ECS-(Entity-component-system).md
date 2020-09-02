@@ -24,7 +24,7 @@ var dependencyProvider = new DependencyCollection()
    .BuildProvider();
 ```
 
-## Create new world
+## Create ~Brave~ new world
 
 ```cs
 var entityState = dependencyProvider.GetRequired<IEntityState>();
@@ -33,7 +33,7 @@ var systemService = dependencyProvider.GetRequired<ISystemServices>();
 await entityState.NewAsync(systems); // clear state, run cleanup, bootstrap and init systems
 ```
 
-## Create actor
+## Create an actor
 
 ```cs
 var entityState = dependencyProvider.GetRequired<IEntityState>();
@@ -42,7 +42,7 @@ var actor = entityState.CreateActor();              // default Actor
 var myActor = entityState.CreateActor<MyActor>();   // MyActor inherited from Actor
 ```
 
-Register your [IActorBuilder](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Factory/IActorBuilder.cs) for create [Actors](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Actor.cs).
+Register your [IActorBuilder](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Factory/IActorBuilder.cs) to create [Actors](https://github.com/teoadal/velo/blob/master/src/Velo.ECS/Actors/Actor.cs).
 
 ```cs
 var dependencyCollection = new DependencyCollection()
@@ -54,7 +54,7 @@ var dependencyCollection = new DependencyCollection()
 ```cs
 var componentFactory = dependencyProvider.GetRequired<IComponentFactory>();
 
-var actor = entityState.Actors.Get(123); // get actor by id
+var actor = entityState.Actors.Get(123); // get an actor by id
 actor.AddComponent(componentFactory.Create<HealthComponent>());
 actor.RemoveComponent<BlessController>();
 ```
@@ -86,7 +86,7 @@ public class MySystem : IBeforeUpdateSystem {
 }
 ```
 
-### Actors group by actor type
+### Actor groups by actor type
 
 ```cs
 var actorContext = dependencyProvider.GetRequired<IEntityState>().Actors;
