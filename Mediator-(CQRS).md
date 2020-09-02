@@ -1,6 +1,6 @@
 ## Query
 
-Query is class or _struct_, that [implemented IQuery](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Queries/IQuery.cs) generic interface. TResult - type of query result.
+Query is a class or _struct_, that [implemented IQuery](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Queries/IQuery.cs) generic interface. TResult - type of query result.
 
 ### Add query pipeline
 
@@ -39,7 +39,7 @@ Boo result = await emitter.Ask<StructQuery, Boo>(new StructQuery(booId));
 
 ## Notification
 
-Notification is class or _struct_, that implemented [INotification](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Notifications/INotification.cs) interface.
+Notification is a class or _struct_, that implemented [INotification](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Notifications/INotification.cs) interface.
 
 ### Add notification processor
 
@@ -57,7 +57,7 @@ var emitter = dependencyProvider.GetRequired<IEmitter>();
 await emitter.Publish(new Notification());
 ```
 
-If you don't known a notification type, use method Send:
+If you don't know a notification type, use method Send:
 
 ```cs
 var emitter = dependencyProvider.GetRequired<IEmitter>();
@@ -69,7 +69,7 @@ Use [ParallelAttribute](https://github.com/teoadal/velo/blob/master/src/Velo/Thr
 
 ## Command
 
-Command is class or _struct_, that implemented [ICommand](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Commands/ICommand.cs) interface.
+Command is a class or _struct_, that implemented [ICommand](https://github.com/teoadal/velo/blob/master/src/Velo/CQRS/Commands/ICommand.cs) interface.
 
 ### Add command pipeline
 
@@ -82,7 +82,7 @@ var dependencyProvider = new DependencyCollection()
     .AddCommandProcessor<PostProcessor>()
     .BuildProvider();
 ```
-### Add action command processor
+### Add an action command processor
 
 ```cs
 var dependencyProvider = new DependencyCollection()
@@ -98,7 +98,7 @@ var emitter = dependencyProvider.GetRequired<IEmitter>();
 await emitter.Execute(new Command());
 ```
 
-If you don't known a command type, use method Send:
+If you don't know a command type, use method Send:
 
 ```cs
 var emitter = dependencyProvider.GetRequired<IEmitter>();
